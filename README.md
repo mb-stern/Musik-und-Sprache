@@ -1,10 +1,11 @@
-# ESP-Sprachassistent
+# Musik & Sprache
 
-Der ESP-Sprachassistent ist eine Firmware für das **Waveshare ESP32-S3-AUDIO-Board mit 16 MB Flash**. Er erkennt das Weckwort «Hey Symcon» lokal. Nach der Aktivierung verbindet er sich für das Sprachgespräch über das Internet mit der **OpenAI-API**. Dafür braucht er einen eigenen API-Schlüssel. Ein zusätzlicher Sprachserver im Heimnetz ist nicht nötig.
+Musik aus lokalen Bibliotheken und Webradio in Symcon bedienen und Symcon auf Wunsch per Sprache steuern.
 
-Die Haussteuerung verbindet sich optional über **MCP (Model Context Protocol)** mit der eigenen Symcon-Installation. Für diese Integration verwenden wir den nativen MCP-Server der **Rust-Version von Symcon** unter **Kern-Instanzen → MCP**. Dort wird der Token mit den gewünschten Rechten eingerichtet. Die MCP-Adresse und der Token gehören ins ESP-Webinterface. [Symcon zur MCP-Schnittstelle](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/ki-agenten/mcp-server/)
+- **Musikzentrale** sucht und spielt Musik aus Lyrion Music Server (LMS), Plex und Radio Browser direkt aus Symcon. Die eigenständige Kachel bietet Cover, Favoriten und Ausgaben für Sonos, LMS, Bose SoundTouch und kompatible AirPlay-Empfänger. Dafür brauchst du weder einen ESP noch einen OpenAI-Zugang.
+- **Sprachassistent** verwendet einen ESP für das lokale Weckwort «Hey Symcon» und die OpenAI-API für Sprachgespräche. Über Symcon-MCP kann er Geräte bedienen und Musikbefehle an die Musikzentrale weitergeben.
 
-Der Lautsprecher sucht Musik in Plex, LMS und Radio Browser. Er kann selbst abspielen oder freigegebene Sonos-Geräte, LMS-Radios und Bose SoundTouch ansteuern. Das optionale **Symcon-Modul** bringt diese Suche und die Wiedergabesteuerung als Musik-Kachel in Symcon. Quelle und Ausgabe werden auf dem ESP gespeichert und auch von der Sprachsteuerung verwendet.
+Die eigenständige Musikzentrale ist im Zweig [`development`](https://github.com/mb-stern/ESP-Sprachassistent/tree/development) verfügbar. Dort findest du die [aktuelle Anleitung zur Musikkachel und ESP-Einrichtung](https://github.com/mb-stern/ESP-Sprachassistent/blob/development/README.md). Die Anleitung unten beschreibt den Firmware- und Modulstand auf `main`.
 
 ## Verwendeter Lautsprecher
 
