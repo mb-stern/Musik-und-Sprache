@@ -13,7 +13,7 @@ use SymconMusic\MusicPlayers;
 use SymconMusic\MusicAirPlay;
 use SymconMusic\AppleTvPlayback;
 
-class SymconMusikzentrale extends IPSModule
+class Musikzentrale extends IPSModule
 {
     private const MODULE = '{B9C3C7D5-C578-445A-A123-D2774902CDD0}';
     private const SPEAKER = '{AC4EC68E-0577-4D25-B53E-C43E9857FC74}';
