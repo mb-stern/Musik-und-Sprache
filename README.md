@@ -1,12 +1,11 @@
-# Sprachassistent
+# Musik & Sprache
 
-Symcon per Sprache über MCP bedienen, lokale Musik aus Plex und LMS abspielen und Webradio über Radio Browser hören. Die Musikzentrale steuert Sonos, LMS und Bose SoundTouch direkt aus Symcon.
+Die Symcon-Bibliothek verbindet eine eigenständige Musikzentrale mit einem optionalen ESP-Sprachassistenten.
 
-Der ESP-Sprachassistent ist eine Firmware für das **Waveshare ESP32-S3-AUDIO-Board mit 16 MB Flash**. Er erkennt das Weckwort «Hey Symcon» lokal. Nach der Aktivierung verbindet er sich für das Sprachgespräch über das Internet mit der **OpenAI-API**. Dafür braucht er einen eigenen API-Schlüssel. Ein zusätzlicher Sprachserver im Heimnetz ist nicht nötig.
+- **Musikzentrale** spielt Musik aus Lyrion Music Server (LMS) und Plex sowie Webradio aus Radio Browser. In der Symcon-Kachel kannst du suchen, Cover ansehen, Favoriten speichern und die Wiedergabe steuern. Als Ausgaben stehen Sonos, LMS-Player, Bose SoundTouch und unterstützte AirPlay-Empfänger zur Verfügung. Für die Musikzentrale brauchst du weder einen ESP noch einen OpenAI-Zugang.
+- **Sprachassistent** erkennt «Hey Symcon» lokal auf dem ESP und verwendet die OpenAI-API für Sprachgespräche. Über MCP kann er Symcon bedienen. Musikbefehle leitet er an dieselbe Musikzentrale weiter.
 
-Die Haussteuerung verbindet sich optional über **MCP (Model Context Protocol)** mit der eigenen Symcon-Installation. Für diese Integration verwenden wir den nativen MCP-Server der **Rust-Version von Symcon** unter **Kern-Instanzen → MCP**. Dort wird der Token mit den gewünschten Rechten eingerichtet. Die MCP-Adresse und der Token gehören ins ESP-Webinterface. [Symcon zur MCP-Schnittstelle](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/ki-agenten/mcp-server/)
-
-Die **Musikzentrale** sucht Musik in Plex, LMS und Radio Browser und steuert freigegebene Sonos-Geräte, LMS-Radios und Bose SoundTouch. Gekoppelte ESP-Lautsprecher leiten Sprachbefehle für Musik an dieselbe Musikzentrale weiter. Seit Beta 0.50.83 ist der ESP selbst ein Ziel für Sprachantworten.
+Für Sprachgespräche benötigt der ESP einen OpenAI-API-Schlüssel. Für die Haussteuerung kannst du den nativen MCP-Server von Symcon unter **Kern-Instanzen → MCP** einrichten. MCP-Adresse und Token lassen sich bei einem gekoppelten ESP in Symcon unter **OpenAI und MCP** hinterlegen. [Symcon zur MCP-Schnittstelle](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/ki-agenten/mcp-server/)
 
 ## Verwendeter Lautsprecher
 
@@ -22,7 +21,7 @@ Für laufende Lautsprecher bietet **Firmware-Update** im ESP-Webinterface WLAN-U
 
 ## Symcon-Modul installieren
 
-In **Kern-Instanzen → Modules** beim Repository `https://github.com/mb-stern/ESP-Sprachassistent.git` den Zweig `development` wählen. Mit **Auf Aktualisierung prüfen** die verfügbare Modulversion anzeigen.
+In **Kern-Instanzen → Modules** beim Repository `https://github.com/mb-stern/ESP-Sprachassistent.git` den Zweig `development` wählen. In Symcon erscheint die Bibliothek als **Musik und Sprache**. Mit **Auf Aktualisierung prüfen** die verfügbare Modulversion anzeigen.
 
 In der **Gerätekonfiguration** eines gekoppelten ESP unter **Einstellungen von ESP übernehmen** den Quell-ESP wählen. Mit Modul 0.2.68, Ziel-Firmware 0.50.90 und Quell-Firmware ab 0.50.89 werden auch Sprachausgabe, OpenAI-Schlüssel, MCP-Einstellungen und die Nextcloud-Links für Test-OTA und Diagnose übernommen. Der Gerätename und der Raum stammen vom Ziel-ESP.
 
@@ -82,7 +81,7 @@ Die Apple-TV-Wiedergabe verwendet die AirPlay-Kopplung mit PIN und PTP. Der enth
 ## Bedienung
 
 - Eine oder mehrere Suchquellen speichern und die Suche bei Bedarf auf Interpret, Album, Titel oder Radiosender eingrenzen. Interpret und Album öffnen die nächste Ebene. Alben und Interpreten lassen sich auch zufällig abspielen.
-- Freigegebene Ausgaben eines Systems auswählen. Die Firmware prüft die Gruppierung und führt die Wiedergabe aus.
+- Freigegebene Ausgaben eines Systems auswählen. Die Musikzentrale prüft die Gruppierung und steuert die Wiedergabe.
 - **Aktuelle Wiedergabe** steht oben. Die Musikzentrale fragt aktive Player regelmässig ab, auch wenn die Wiedergabe in einer anderen App gestartet wurde. Sonos- und LMS-Gruppen erscheinen gemeinsam. «Lautsprecher und Lautstärken» öffnet die Raumwahl und die Einzelregler. In der Trefferliste kann die Wiedergabe direkt beim Treffer gestartet werden.
 - Verfügbare Albumcover erscheinen unter **Aktuelle Wiedergabe**. Bei Sonos und LMS betrifft der Transport die angezeigte Gruppe, wenn alle zugehörigen Geräte freigegeben sind. Die Gruppenlautstärke kann auf den leisesten Player angeglichen werden.
 - Ein Klick aufs Cover öffnet die Detailansicht für diesen Lautsprecher über die ganze Kachel. Das Schliesskreuz oder Escape führt zurück zur Übersicht.
