@@ -13,15 +13,15 @@ Für dieses Projekt verwenden wir das runde **Waveshare ESP32-S3-AUDIO-Board** m
 
 ## Firmware auf einen neuen Lautsprecher installieren
 
-1. Unter [GitHub Releases](https://github.com/mb-stern/ESP-Sprachassistent/releases) das USB-Vollimage `symcon-speaker-beta-<Version>.bin` für das Waveshare-Board herunterladen.
+1. Unter [GitHub Releases](https://github.com/mb-stern/Musik-und-Sprache/releases) das USB-Vollimage `symcon-speaker-beta-<Version>.bin` für das Waveshare-Board herunterladen.
 2. Das Board mit einem USB-Datenkabel verbinden. Im [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) **ESP32-S3** und den passenden COM-Port auswählen. Das Vollimage als einzigen Eintrag bei **`0x0`** aktivieren und flashen. Falls der Flashmodus nicht automatisch startet, **BOOT** gedrückt halten, **RESET** kurz drücken und danach **BOOT** loslassen.
 3. Den ESP neu starten. Das Setup-WLAN öffnen und das Heim-WLAN einrichten. Nach dem Verbinden zeigt das Setup die neue IPv4-Adresse. Das Webinterface unter dieser Adresse öffnen und dort OpenAI-Schlüssel, bei Bedarf Symcon-MCP einrichten.
 
-Für laufende Lautsprecher bietet **Firmware-Update** im ESP-Webinterface WLAN-Updates an. Die App-BIN `*-app.bin` und `ota-release.json` bilden das OTA-Paket. Ab Beta 0.40.5 ist die [GitHub-OTA-Adresse](https://mb-stern.github.io/ESP-Sprachassistent/ota/ota-release.json) voreingestellt. Lautsprecher mit dem bisherigen Nextcloud-Feed wechseln nach dem einmaligen Übergangsupdate automatisch zu GitHub, sobald Manifest und App-BIN dort verfügbar sind.
+Für laufende Lautsprecher bietet **Firmware-Update** im ESP-Webinterface WLAN-Updates an. Die App-BIN `*-app.bin` und `ota-release.json` bilden das OTA-Paket. Ab Beta 0.50.94 verwendet der reguläre Update-Kanal die [neue GitHub-OTA-Adresse](https://mb-stern.github.io/Musik-und-Sprache/ota/ota-release.json). Wer Beta 0.50.94 über den separaten Nextcloud-Testkanal installiert, erhält damit auch die neue Adresse für reguläre Updates.
 
 ## Symcon-Modul installieren
 
-In **Kern-Instanzen → Modules** beim Repository `https://github.com/mb-stern/ESP-Sprachassistent.git` den Zweig `development` wählen. In Symcon erscheint die Bibliothek als **Musik und Sprache**. Mit **Auf Aktualisierung prüfen** die verfügbare Modulversion anzeigen.
+In **Kern-Instanzen → Modules** beim Repository `https://github.com/mb-stern/Musik-und-Sprache.git` den Zweig `development` wählen. In Symcon erscheint die Bibliothek als **Musik und Sprache**. Mit **Auf Aktualisierung prüfen** die verfügbare Modulversion anzeigen.
 
 In der **Gerätekonfiguration** eines gekoppelten ESP unter **Einstellungen von ESP übernehmen** den Quell-ESP wählen. Mit Modul 0.2.68, Ziel-Firmware 0.50.90 und Quell-Firmware ab 0.50.89 werden auch Sprachausgabe, OpenAI-Schlüssel, MCP-Einstellungen und die Nextcloud-Links für Test-OTA und Diagnose übernommen. Der Gerätename und der Raum stammen vom Ziel-ESP.
 
