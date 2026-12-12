@@ -192,7 +192,12 @@ final class MusicPlayers
         }
         $uri = MusicNetwork::node($position, 'TrackURI');
         if (str_starts_with($uri, 'x-sonos-htastream:')) return $row + ['title' => 'TV', 'uri' => $uri];
-        if (preg_match('/\A(?:x-sonos-vli|x-sonos-airplay):/i', $uri)) $row['playback_source'] = 'airplay';
+        // Sonos virtual line-in is shared by AirPlay and Spotify Connect.
+        if (preg_match('~\Ax-sonos-vli:[^:]+:\d+,spotify(?:[:/?]|\z)~i', $uri)) {
+            $row['playback_source'] = 'spotify';
+        } elseif (preg_match('~\A(?:x-sonos-airplay:|x-sonos-vli:[^:]+:(?:1\z|\d+,airplay(?:[:/?]|\z)))~i', $uri)) {
+            $row['playback_source'] = 'airplay';
+        }
         $track = self::sonosMetadata(MusicNetwork::node($position, 'TrackMetaData'));
         $radio = preg_match('~\A(?:(?:x-rincon-mp3radio|x-sonosapi-(?:stream|radio|hls)):|(?:aac|mp3)://https?://)~i', $uri) ||
             str_contains($track['class'], 'audioBroadcast');

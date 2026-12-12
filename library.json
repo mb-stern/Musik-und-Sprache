@@ -2,11 +2,11 @@
   "id": "{57C711D9-7650-4667-84BD-63649BA19D69}",
   "name": "Musik und Sprache",
   "author": "Stefan Künzli",
-  "url": "https://github.com/mb-stern/ESP-Sprachassistent",
+  "url": "https://github.com/mb-stern/Musik-und-Sprache",
   "compatibility": {
     "version": "7.1"
   },
-  "version": "0.2.79",
-  "build": 81,
-  "date": 1796578232
+  "version": "0.2.80",
+  "build": 82,
+  "date": 1797091078
 }
